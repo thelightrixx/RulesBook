@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class RulesBookPlugin extends JavaPlugin implements Listener {
+    private de.lightrixx.rulesbook.update.PluginUpdater updater;
     private record Lesestand(String version, long geoeffnetAm) {}
     private NamespacedKey acceptedKey;
     private NamespacedKey versionKey;
@@ -39,6 +40,9 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        for (String zeile : de.lightrixx.rulesbook.util.StartBanner.zeilen(getPluginMeta().getVersion(), getServer().getName())) {
+            getSLF4JLogger().info(zeile);
+        }
         acceptedKey = new NamespacedKey(this, "rules_accepted");
         versionKey = new NamespacedKey(this, "rules_version");
         timeKey = new NamespacedKey(this, "rules_accepted_at");
@@ -55,6 +59,7 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
             command.setExecutor(this);
             command.setTabCompleter((sender, cmd, alias, args) -> vervollstaendigen(sender, cmd, args));
         }
+        updater = de.lightrixx.rulesbook.update.PluginUpdater.starten(this, getFile().toPath(), "rulesbook", "rulesbook.update");
         getServer().getPluginManager().registerEvents(this, this);
         for (Player player : getServer().getOnlinePlayers()) if (!hatAngenommen(player) && settings.beimBeitritt()) buchAnzeigen(player, false);
         getSLF4JLogger().info("RulesBook {} aktiviert. Regelversion {}, {} Seiten.", getPluginMeta().getVersion(), settings.stand().version(), settings.seiten().size());
@@ -234,6 +239,7 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
     }
     private void erneutAnbieten(Player player) { if (settings.erneutAnbieten()) buchAnzeigen(player, false); }
     @Override public void onDisable() {
+        if (updater != null) updater.beenden();
         anzeigen.values().forEach(BukkitTask::cancel);
         anzeigen.clear(); gelesen.clear();
     }
