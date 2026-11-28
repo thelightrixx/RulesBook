@@ -1,0 +1,48 @@
+# Die Regelversion nur ändern, wenn alle Spieler die neuen Regeln annehmen sollen.
+# Alte Bestätigungen aus früheren RulesBook-Versionen gehören zur bisherigen-version.
+regeln:
+  version: '1'
+  bisherige-version: '1'
+
+buch:
+  titel: Serverregeln
+  autor: Serverteam
+  # MiniMessage. <spieler> und <version> werden als Text eingesetzt.
+  # Jede Listenposition ist eine Buchseite; | erhält die Zeilenumbrüche.
+  seiten:
+    - |-
+      <bold>Willkommen, <spieler>!</bold>
+
+      Auf unserem Server soll sich jeder wohlfühlen.
+
+      Bitte lies die folgenden Regeln.
+    - |-
+      <bold>Unsere Regeln</bold>
+
+      1. Geh respektvoll mit anderen um.
+      2. Keine Cheats oder absichtliche Ausnutzung von Fehlern.
+      3. Beachte die Bau- und Schutzregeln des Servers.
+
+      Passe diese Seite an deine Serverregeln an.
+    - |-
+      <bold>Regeln annehmen</bold>
+
+      Mit /accept bestätigst du die Regeln der Version <version>.
+
+      <click:run_command:'/accept'><dark_green><underlined>Hier zum Bestätigen klicken</underlined></dark_green></click>
+
+anzeige:
+  beim-beitritt: true
+  # Bei gesperrten Aktionen und nach dem Schließen eines Inventars erneut anbieten.
+  # Das reine Schließen der Buchanzeige löst auf Paper kein zuverlässiges Ereignis aus.
+  erneut-anbieten: true
+  verzoegerung-ticks: 1
+
+annahme:
+  # 0 erhält das bisherige Verhalten ohne Wartezeit.
+  lesefrist-sekunden: 0
+  buch-vorher-oeffnen: false
+  inventar-sperren: true
+  wegwerfen-sperren: true
+  # /accept, /rules und ihre RulesBook-Namensraumvarianten sind immer erlaubt.
+  erlaubte-befehle: []

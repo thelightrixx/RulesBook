@@ -6,6 +6,27 @@ commands:
   accept:
     description: Akzeptiere die Regeln
     usage: /accept
+  rules:
+    description: Öffnet das Regelbuch erneut.
+    usage: /rules
+  rulesbook:
+    description: Regelbuch und Regelannahmen verwalten.
+    usage: /rulesbook help
+permissions:
+  rulesbook.status: { description: Regelannahmen anderer Online-Spieler ansehen., default: op }
+  rulesbook.open: { description: Das Regelbuch für andere Spieler öffnen., default: op }
+  rulesbook.reload: { description: Regelbuch und Einstellungen neu laden., default: op }
+  rulesbook.diagnostics: { description: Den Betriebszustand prüfen., default: op }
+  rulesbook.reset: { description: Eine Regelannahme nach Bestätigung zurücksetzen., default: op }
+  rulesbook.admin:
+    description: Alle Verwaltungsrechte des Regelbuchs.
+    default: op
+    children:
+      rulesbook.status: true
+      rulesbook.open: true
+      rulesbook.reload: true
+      rulesbook.diagnostics: true
+      rulesbook.reset: true
 
 authors: [lightrixx]
 folia-supported: false

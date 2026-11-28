@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#b34b0b"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V6c-4-1-7-1-10 1Zm0 0v15M7 10h4M7 14h4M17 10h4M17 14h4"/></g></svg>RulesBook <small>Handbuch</small></button>
-  <span class="ver">v1.1.0</span>
+  <span class="ver">v1.2.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,41 +586,110 @@ details>div{padding:14px 18px 2px}
 </section>
 
 <section class="page" data-id="installation" data-title="Installation und Voraussetzungen" data-group="Start">
-<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/RulesBook/releases/tag/v1.1.0">Release v1.1.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>RulesBook-v1.1.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>RulesBook-v1.1.0-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
+<h1>Installation</h1><p>Im <a href="https://github.com/thelightrixx/RulesBook/releases/tag/v1.2.0">Release v1.2.0</a> findest du beide Varianten. Wähle genau eine für deinen Server:</p><div class="tbl"><table><thead><tr><th>Server</th><th>Java</th><th>Datei</th></tr></thead><tbody><tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><code>RulesBook-v1.2.0-paper-1.21.jar</code></td></tr><tr><td>Paper/Purpur 26.1</td><td>25</td><td><code>RulesBook-v1.2.0-paper.jar</code></td></tr></tbody></table></div><p>Weitere Plugins sind nicht erforderlich. Folia wird nicht unterstützt.</p><h2 data-anchor="download-pruefen">Herunterladen und starten</h2><ol><li>JAR und <code>SHA256SUMS.txt</code> aus demselben Release laden. Den SHA-256-Wert der JAR mit ihrem Eintrag vergleichen.</li><li>Server stoppen und vorhandene Plugin-Daten sichern.</li><li>Die JAR in <code>plugins/</code> legen. Bei einem Update die alte JAR ersetzen.</li><li>Server starten und im Log prüfen, ob das Plugin aktiviert wurde.</li></ol><p>Mit <code>Get-FileHash -Algorithm SHA256 &lt;Dateiname&gt;</code> zeigt PowerShell den Hash an; unter Linux geht das mit <code>sha256sum &lt;Dateiname&gt;</code>, unter macOS mit <code>shasum -a 256 &lt;Dateiname&gt;</code>.</p><p>Danach geht es mit den <a href="#/schnellstart">ersten Schritten</a> weiter.</p>
 </section>
 
 <section class="page" data-id="schnellstart" data-title="Schnellstart" data-group="Start">
-<h1>Die erste Regelannahme</h1><p>Betritt den Server mit einem Spieler, der die Regeln noch nicht angenommen hat. Das Buch öffnet sich nach dem Beitritt. Mit diesem Befehl bestätigst du die Annahme:</p><pre data-lang="cmd">/accept</pre><p>Beim nächsten Beitritt dieses Spielers erscheint das Buch nicht mehr. Für den Test einer neuen Annahme brauchst du einen weiteren Spieler ohne gespeicherte Bestätigung; das Plugin hat keinen Reset-Befehl.</p>
+<h1>Deine Regeln ins Buch schreiben</h1><ol><li>Starte den Server einmal mit RulesBook. Im Datenordner entstehen <code>config.yml</code> und <code>messages.yml</code>.</li><li>Trage deine Regeln unter <code>buch.seiten</code> ein. Jede Listenposition ist eine Seite; die mitgelieferten Regeln sind Beispiele.</li><li>Führe <code>/rulesbook reload</code> aus und öffne mit <code>/rules</code> das Buch.</li><li>Prüfe Titel, Umbrüche, alle Seiten und den Link zur Bestätigung. Mit <code>/accept</code> nimmst du den aktuellen Regelstand an.</li></ol><pre>/rulesbook status Alex
+/rulesbook reset Alex confirm</pre><p>Mit diesen Verwaltungsbefehlen prüfst du einen Online-Spieler und setzt seine Annahme für einen gezielten Test zurück. Für einen normalen Buchtextwechsel ist kein Reset nötig.</p>
 </section>
 
 <section class="page" data-id="funktionsweise" data-title="Funktionsweise" data-group="Nutzung">
-<h1>Bis zur Annahme</h1><p>Solange die Bestätigung fehlt, blockiert RulesBook andere Befehle, Inventarklicks, das Ziehen von Gegenständen im Inventar und das Wegwerfen von Items. Erlaubt sind <code>/accept</code> und <code>/rulesbook:accept</code>. Die Bestätigung braucht keine Permission und funktioniert nur im Spiel.</p><p>Bewegen, Bauen und andere Weltaktionen werden dadurch nicht allgemein gesperrt. Für einen geschützten Einstieg in den Server brauchst du gegebenenfalls zusätzlich die Regeln deines Schutzplugins.</p><h2 data-anchor="bestaetigung">Was gespeichert wird</h2><p>Die Annahme liegt im PersistentDataContainer des Spielers unter <code>rulesbook:rules_accepted</code> als Bytewert <code>1</code>. Der Schlüssel bleibt bei Updates gleich. Ein Update fordert deshalb keine erneute Annahme an.</p>
+<h1>Lesen und bestätigen</h1><p>Das Buch ist eine virtuelle Anzeige. Es belegt keinen Inventarplatz und ersetzt keine vorhandenen Bücher. <code>/rules</code> öffnet es auch nach einer Annahme erneut.</p><p>Bis zur Annahme bleiben andere Befehle sowie – sofern eingeschaltet – Inventarklicks, Inventarziehen und Wegwerfen gesperrt. <code>/accept</code>, <code>/rules</code>, ihre RulesBook-Namensraumvarianten und der Verwaltungsbefehl bleiben erreichbar. Weitere Befehlsnamen lassen sich ausdrücklich freigeben. Bewegung und Bauen werden nicht allgemein gesperrt.</p><h2 data-anchor="bestaetigung">Regelversion und Bestätigung</h2><p>Die Plugin-Version und die Regelversion haben unterschiedliche Aufgaben. Ein Plugin-Update oder eine kleine Textkorrektur verlangt keine neue Annahme. Wenn sich die Regeln wesentlich ändern, ändere <code>regeln.version</code> und lade neu. Bereits verbundene Spieler mit altem Stand bekommen das Buch bei eingeschalteter Anzeige ebenfalls angeboten.</p><p>Alte Bestätigungen ohne gespeicherte Regelversion gelten für <code>regeln.bisherige-version</code>, zunächst <code>1</code>. Lass diesen Wert bei späteren Regeländerungen stehen. Andernfalls würdest du alte Annahmen einem neuen Regelstand zuordnen.</p><h2 data-anchor="lesefrist">Eine Lesefrist einrichten</h2><p><code>annahme.lesefrist-sekunden</code> zählt ab dem Öffnen des aktuellen Regelstands. Bei <code>0</code> gibt es keine Wartezeit. <code>buch-vorher-oeffnen</code> verlangt zusätzlich, dass das Buch in dieser Sitzung geöffnet wurde. Die Frist kann das Lesen nicht nachweisen; sie verhindert lediglich eine sofortige Bestätigung.</p>
+<p>Bei gesperrten Aktionen bietet RulesBook das Buch mit <code>anzeige.erneut-anbieten</code> erneut an. Das reine Schließen der virtuellen Buchanzeige kann das Plugin nicht zuverlässig erkennen. <code>/rules</code> bleibt jederzeit erreichbar.</p>
 </section>
 
 <section class="page" data-id="befehle" data-title="Befehle" data-group="Nutzung">
 <h1>Befehle</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/accept</code></td><td>Bestätigt die Regeln für den eigenen Spieler. Keine Argumente; nur im Spiel.</td><td><code>keines</code></td></tr><tr><td><code>/rulesbook:accept</code></td><td>Dieselbe Bestätigung mit eindeutigem Plugin-Namensraum.</td><td><code>keines</code></td></tr></tbody></table></div>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th>Befehl</th><th>Wirkung</th><th>Recht</th></tr></thead><tbody><tr><td><code>/accept</code></td><td>Aktuellen Regelstand annehmen; nur im Spiel.</td><td><code>keines</code></td></tr><tr><td><code>/rules</code></td><td>Buch erneut öffnen, auch nach Annahme.</td><td><code>keines</code></td></tr><tr><td><code>/rulesbook status [Spieler]</code></td><td>Eigenen Stand ansehen; andere Ziele müssen online sein.</td><td>eigen: keines; andere: rulesbook.status</td></tr><tr><td><code>/rulesbook open [Spieler]</code></td><td>Buch für dich oder einen Online-Spieler öffnen.</td><td><code>rulesbook.open</code></td></tr><tr><td><code>/rulesbook reset Spieler confirm</code></td><td>Annahme dieses Online-Spielers zurücksetzen.</td><td><code>rulesbook.reset</code></td></tr><tr><td><code>/rulesbook reload</code></td><td>Buch, Regeln und Nachrichten gemeinsam prüfen und übernehmen.</td><td><code>rulesbook.reload</code></td></tr><tr><td><code>/rulesbook diagnostics</code></td><td>Regelversion, Seiten, offene Annahmen und Lesefrist prüfen.</td><td><code>rulesbook.diagnostics</code></td></tr><tr><td><code>/rulesbook version</code></td><td>Plugin-, Paper- und Java-Version.</td><td><code>keines</code></td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="rechte" data-title="Permissions" data-group="Referenz">
-<h1>Permissions</h1>
-<p>Vergib die Rechte auf dem Paper-Server. <code>op</code> gilt für Operatoren, <code>true</code> für alle Spieler. Bei <code>false</code> musst du das Recht selbst vergeben.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td>/accept</td><td>Alle Spieler</td><td>Keine eigene Permission erforderlich.</td></tr></tbody></table></div>
+<h1>Permissions</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th>Recht</th><th>Standard</th><th>Aufgabe</th></tr></thead><tbody><tr><td><code>rulesbook.status</code></td><td>op</td><td>Status anderer Online-Spieler.</td></tr><tr><td><code>rulesbook.open</code></td><td>op</td><td>Buch für Spieler öffnen.</td></tr><tr><td><code>rulesbook.reset</code></td><td>op</td><td>Annahmen bestätigt zurücksetzen.</td></tr><tr><td><code>rulesbook.reload</code></td><td>op</td><td>Beide Konfigurationsdateien neu laden.</td></tr><tr><td><code>rulesbook.diagnostics</code></td><td>op</td><td>Betriebszustand prüfen.</td></tr><tr><td><code>rulesbook.admin</code></td><td>op</td><td>Bündelt alle Verwaltungsrechte.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Konfiguration" data-group="Referenz">
-<h1>Konfiguration</h1><p>RulesBook hat keine Konfigurationsdatei. Titel, Autor und Inhalt des Buchs stehen in <code>RulesBookPlugin.createBook()</code>. Der mitgelieferte Text ist eine kurze Begrüßung mit Hinweis auf <code>/accept</code>. Trage deine Serverregeln dort ein und baue das Plugin neu, wenn sie im Buch stehen sollen.</p><p>Eine Textänderung am Buch widerruft keine früheren Annahmen. Es gibt keinen Befehl zum erneuten Anfordern oder Zurücksetzen.</p>
+<h1>Buch und Nachrichten anpassen</h1><p><code>config.yml</code> enthält Buch, Regelversion, Anzeige und Annahmeregeln. <code>messages.yml</code> enthält die Rückmeldungen. Beide Dateien werden mit <code>/rulesbook reload</code> gemeinsam geprüft und übernommen. Ungültiges YAML oder fehlerhaftes MiniMessage lässt den aktiven Stand bestehen.</p><p>Buchseiten unterstützen MiniMessage, <code>&lt;spieler&gt;</code> und <code>&lt;version&gt;</code>. Namen werden als Text eingefügt. Schließe Formatierungstags wie <code>&lt;bold&gt;</code> ausdrücklich. Erlaubt sind 1–100 Seiten mit je höchstens 4096 Zeichen, ein Titel bis 32 und ein Autor bis 64 Zeichen. Die Lesefrist liegt zwischen 0 und 3600 Sekunden, die Öffnungsverzögerung zwischen 1 und 1200 Ticks.</p><h2 data-anchor="buchdatei">config.yml</h2><pre data-lang="yaml" data-source="paper/src/main/resources/config.yml"># Die Regelversion nur ändern, wenn alle Spieler die neuen Regeln annehmen sollen.
+# Alte Bestätigungen aus früheren RulesBook-Versionen gehören zur bisherigen-version.
+regeln:
+  version: &#x27;1&#x27;
+  bisherige-version: &#x27;1&#x27;
+
+buch:
+  titel: Serverregeln
+  autor: Serverteam
+  # MiniMessage. &lt;spieler&gt; und &lt;version&gt; werden als Text eingesetzt.
+  # Jede Listenposition ist eine Buchseite; | erhält die Zeilenumbrüche.
+  seiten:
+    - |-
+      &lt;bold&gt;Willkommen, &lt;spieler&gt;!&lt;/bold&gt;
+
+      Auf unserem Server soll sich jeder wohlfühlen.
+
+      Bitte lies die folgenden Regeln.
+    - |-
+      &lt;bold&gt;Unsere Regeln&lt;/bold&gt;
+
+      1. Geh respektvoll mit anderen um.
+      2. Keine Cheats oder absichtliche Ausnutzung von Fehlern.
+      3. Beachte die Bau- und Schutzregeln des Servers.
+
+      Passe diese Seite an deine Serverregeln an.
+    - |-
+      &lt;bold&gt;Regeln annehmen&lt;/bold&gt;
+
+      Mit /accept bestätigst du die Regeln der Version &lt;version&gt;.
+
+      &lt;click:run_command:&#x27;/accept&#x27;&gt;&lt;dark_green&gt;&lt;underlined&gt;Hier zum Bestätigen klicken&lt;/underlined&gt;&lt;/dark_green&gt;&lt;/click&gt;
+
+anzeige:
+  beim-beitritt: true
+  # Bei gesperrten Aktionen und nach dem Schließen eines Inventars erneut anbieten.
+  # Das reine Schließen der Buchanzeige löst auf Paper kein zuverlässiges Ereignis aus.
+  erneut-anbieten: true
+  verzoegerung-ticks: 1
+
+annahme:
+  # 0 erhält das bisherige Verhalten ohne Wartezeit.
+  lesefrist-sekunden: 0
+  buch-vorher-oeffnen: false
+  inventar-sperren: true
+  wegwerfen-sperren: true
+  # /accept, /rules und ihre RulesBook-Namensraumvarianten sind immer erlaubt.
+  erlaubte-befehle: []</pre><h2 data-anchor="nachrichten">messages.yml</h2><pre data-lang="yaml" data-source="paper/src/main/resources/messages.yml">prefix: &#x27;&lt;dark_gray&gt;[&lt;gold&gt;Regeln&lt;/gold&gt;]&lt;/dark_gray&gt; &#x27;
+angenommen: &#x27;&lt;green&gt;Danke! Du hast die Regeln angenommen. Viel Spaß auf dem Server.&lt;/green&gt;&#x27;
+bereits-angenommen: &#x27;&lt;yellow&gt;Du hast diese Regelversion bereits angenommen. Mit /rules kannst du sie erneut lesen.&lt;/yellow&gt;&#x27;
+erst-lesen: &#x27;&lt;yellow&gt;Öffne zuerst das Regelbuch mit /rules.&lt;/yellow&gt;&#x27;
+warten: &#x27;&lt;yellow&gt;Du kannst die Regeln in &lt;sekunden&gt; Sekunden annehmen.&lt;/yellow&gt;&#x27;
+gesperrt: &#x27;&lt;yellow&gt;Bitte lies zuerst /rules und bestätige mit /accept.&lt;/yellow&gt;&#x27;
+nur-spieler: &#x27;&lt;red&gt;Diesen Befehl kannst du nur im Spiel ausführen.&lt;/red&gt;&#x27;
+kein-recht: &#x27;&lt;red&gt;Dafür fehlt dir die Berechtigung.&lt;/red&gt;&#x27;
+syntax: &#x27;&lt;yellow&gt;Verwendung: &lt;befehl&gt;&lt;/yellow&gt;&#x27;
+unbekannter-spieler: &#x27;&lt;red&gt;Der Spieler ist nicht online. Gib seinen echten Namen an.&lt;/red&gt;&#x27;
+neu-geladen: &#x27;&lt;green&gt;Regelbuch, Nachrichten und Einstellungen sind neu geladen. Regelversion: &lt;version&gt;.&lt;/green&gt;&#x27;
+reload-fehler: &#x27;&lt;red&gt;Die Dateien konnten nicht geladen werden. Die bisherigen Einstellungen gelten weiter; Details stehen im Serverlog.&lt;/red&gt;&#x27;
+geoeffnet: &#x27;&lt;green&gt;Das Regelbuch wurde für &lt;spieler&gt; geöffnet.&lt;/green&gt;&#x27;
+status: &#x27;&lt;gray&gt;&lt;spieler&gt;: &lt;status&gt; · aktuelle Regelversion &lt;version&gt; · zuletzt bestätigt &lt;bestaetigt&gt;.&lt;/gray&gt;&#x27;
+status-ja: &#x27;angenommen&#x27;
+status-nein: &#x27;noch offen&#x27;
+bestaetigung-angefordert: &#x27;&lt;yellow&gt;Dein Team bittet dich, die aktuellen Regeln erneut anzunehmen.&lt;/yellow&gt;&#x27;
+reset-hinweis: &#x27;&lt;yellow&gt;Mit /rulesbook reset &lt;spieler&gt; confirm widerrufst du die Annahme dieses Spielers.&lt;/yellow&gt;&#x27;
+zurueckgesetzt: &#x27;&lt;green&gt;Die Regelannahme von &lt;spieler&gt; wurde zurückgesetzt.&lt;/green&gt;&#x27;
+version: &#x27;&lt;gray&gt;RulesBook &lt;plugin-version&gt; · Regelversion &lt;version&gt; · &lt;seiten&gt; Buchseiten.&lt;/gray&gt;&#x27;
+diagnose: &#x27;&lt;gray&gt;Regelversion &lt;version&gt; · &lt;seiten&gt; Seiten · &lt;offen&gt; offene Annahmen online · Lesefrist &lt;sekunden&gt; s.&lt;/gray&gt;&#x27;
+hilfe: &#x27;&lt;gray&gt;/rules · /accept · /rulesbook status [Spieler] · open [Spieler] · reload · version · diagnostics · reset &lt;Spieler&gt; confirm&lt;/gray&gt;&#x27;</pre>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
-<h1>Speicherung und Sicherungen</h1><p>Die Bestätigung gehört zu den Spielerdaten der Welt. Sichere die Welten einschließlich <code>playerdata</code>. RulesBook legt dafür keine eigene Datei und keine Datenbank an.</p><p>Beim Umzug auf einen anderen Server müssen die Spielerdaten und die Zuordnung der UUIDs erhalten bleiben. Sonst werden die betroffenen Spieler wieder als neu behandelt.</p>
+<h1>Annahmen sichern</h1><p>Die Annahme liegt im PersistentDataContainer des Spielers: <code>rulesbook:rules_accepted</code> bleibt als Bytewert 1 erhalten. Neue Annahmen speichern zusätzlich <code>rulesbook:rules_version</code> und <code>rulesbook:rules_accepted_at</code> als Regelversion und Unix-Zeitpunkt in Millisekunden.</p><p>Sichere die Welten einschließlich <code>playerdata</code> und beide RulesBook-Konfigurationsdateien. Beim Umzug müssen UUIDs und Spielerdaten zusammenpassen. Ein einzelner Reset entfernt nur diese RulesBook-Felder des gewählten Online-Spielers.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb">
-<h1>Betrieb und Updates</h1><p>Für ein Update den Server stoppen, die alte JAR ersetzen und neu starten. Vorhandene Regelannahmen bleiben in den Spielerdaten. Ein Plugin-Reload ist nicht vorgesehen.</p><p>Teste anschließend mit einem neuen und einem bereits bestätigten Spieler: Nur der neue Spieler soll das Buch bekommen. Prüfe auch, dass Inventargegenstände nach der Annahme unverändert vorhanden sind.</p>
+<h1>Regeln ändern und Updates einspielen</h1><p>Für neue Buchseiten oder Nachrichten bearbeitest du die YAML-Dateien und führst <code>/rulesbook reload</code> aus. Prüfe danach <code>/rules</code> und <code>/rulesbook diagnostics</code>. Fehlende neue Schlüssel erhalten Vorgaben im Arbeitsspeicher; eigene Dateien werden beim Reload nicht ersetzt.</p><p>Soll jeder Spieler erneut bestätigen, erhöhe nur <code>regeln.version</code>, zum Beispiel von <code>1</code> auf <code>2</code>. Für einen einzelnen Online-Spieler verwende <code>/rulesbook reset Alex confirm</code>. Eine neue Plugin-JAR wird weiterhin bei gestopptem Server ausgetauscht.</p><p>Beim ersten Update auf v1.2.0 bleiben bisherige Annahmen mit der Voreinstellung gültig. Kontrolliere das mit einem bereits bestätigten und einem neuen Testspieler. Prüfe auch, ob ein anderes Plugin den kurzen Befehl <code>/accept</code> belegt; die eindeutige Form lautet <code>/rulesbook:accept</code>.</p>
 </section>
 
 <section class="page" data-id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb">
-<h1>Fehlerbehebung</h1><div class="tbl"><table><thead><tr><th>Problem</th><th>Nächster Schritt</th></tr></thead><tbody><tr><td>Ein Spieler bekommt kein Buch.</td><td>Die Annahme kann schon in seinen Spielerdaten stehen. Mit einem neuen Testspieler prüfen und das Startlog auf Plugin-Fehler lesen.</td></tr><tr><td>/accept öffnet einen fremden Befehl.</td><td>/rulesbook:accept verwenden. Ein anderes Plugin kann den kurzen Befehlsnamen belegen.</td></tr><tr><td>Der Buchtext lässt sich nicht in einer Datei ändern.</td><td>Es gibt keine config.yml. Den Inhalt in createBook() anpassen und neu bauen.</td></tr><tr><td>Spieler können sich vor der Annahme bewegen.</td><td>Das entspricht dem Funktionsumfang. RulesBook ist keine Bewegungssperre und kein Bauschutz.</td></tr></tbody></table></div><p>Für einen Fehlerbericht helfen Plugin- und Serverversion, die ausgeführten Schritte und der zugehörige Fehler aus dem Log. Entferne Zugangsdaten aus dem Bericht.</p>
+<h1>Wenn das Buch nicht wie erwartet erscheint</h1><div class="tbl"><table><thead><tr><th>Beobachtung</th><th>Prüfung</th></tr></thead><tbody><tr><td>Das Buch erscheint nicht.</td><td>Mit <code>/rulesbook status Spieler</code> eine vorhandene Annahme prüfen. <code>/rules</code> öffnet es trotzdem. Danach Anzeigeschalter und Startlog prüfen.</td></tr><tr><td>Reload wird abgelehnt.</td><td>Den ersten Fehler im Log lesen. YAML-Einrückung und geschlossene MiniMessage-Tags prüfen; der vorherige Stand gilt weiter.</td></tr><tr><td>Alte Spieler müssen plötzlich bestätigen.</td><td><code>regeln.version</code> mit dem zuvor verwendeten Stand vergleichen. <code>bisherige-version</code> ordnet nur die alten Byte-Bestätigungen zu.</td></tr><tr><td>Die Lesefrist beginnt erneut.</td><td>Verlassen des Servers oder Wechsel der Regelversion beginnt eine neue Lesesitzung. Die Frist zählt erst ab dem Öffnen.</td></tr><tr><td>Spieler können sich bewegen.</td><td>RulesBook ist keine allgemeine Bewegungs- oder Bausperre. Die erlaubten Aktionen des Servers zusätzlich über das Schutzplugin regeln.</td></tr></tbody></table></div>
 </section>
 
 <section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
@@ -651,6 +720,10 @@ python scripts/prepare-release.py</pre>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Projekt">
 <h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v1-2-0">v1.2.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Buchseiten, Titel, Autor und sämtliche Nachrichten lassen sich in YAML anpassen. MiniMessage, Platzhalter und Klickbestätigung werden unterstützt.</li><li>Regelversionen, optionale Lesefrist und vorheriges Öffnen des Buchs; alte Annahmen bleiben mit der Vorgabe gültig.</li><li>Regeln erneut öffnen, Annahmestatus ansehen, einzelne Annahmen bestätigt zurücksetzen und beide Dateien gemeinsam neu laden.</li></ul>
+<p><strong>Update:</strong> Beim ersten Start werden config.yml und messages.yml angelegt. Eigene Regeln eintragen und /rulesbook reload ausführen. regeln.version zunächst auf 1 lassen; bisherige-version ordnet alte Byte-Bestätigungen zu. Eine Änderung der Regelversion fordert eine neue Annahme an.</p>
 <h2 data-anchor="v1-1-0">v1.1.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Getrennte JARs für Paper 1.21.8 und 26.1.</li><li>Das Regelbuch wird virtuell geöffnet. Vorhandene Inventarplätze und Bücher bleiben erhalten.</li><li>Bestehende Regelannahmen bleiben gültig. /rulesbook:accept wird wie /accept zugelassen; Inventarziehen ist vor der Annahme ebenfalls gesperrt.</li><li>Eine verzögerte Anzeige prüft erneut, ob der Spieler online ist und die Regeln noch annehmen muss.</li></ul>
