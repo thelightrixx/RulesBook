@@ -13,5 +13,150 @@
       "module": "paper-1.21",
       "metadata": "plugin.yml"
     }
-  ]
+  ],
+  "commands": {
+    "root": "rulesbook",
+    "package": "de.lightrixx.rulesbook.command",
+    "entries": [
+      {
+        "name": "help",
+        "syntax": "help [Seite]",
+        "description": "Erlaubte Befehle und ihre Verwendung anzeigen.",
+        "permissions": [
+          "rulesbook.help"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "help"
+        ],
+        "aliases": [
+          "hilfe"
+        ]
+      },
+      {
+        "name": "version",
+        "syntax": "version",
+        "description": "Installierte Plugin-Version anzeigen.",
+        "permissions": [
+          "rulesbook.version"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "version"
+        ]
+      },
+      {
+        "name": "rules",
+        "syntax": "rules",
+        "description": "Das Regelbuch öffnen.",
+        "permissions": [],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "rules"
+        ]
+      },
+      {
+        "name": "accept",
+        "syntax": "accept",
+        "description": "Die gelesenen Regeln annehmen.",
+        "permissions": [],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "accept"
+        ]
+      },
+      {
+        "name": "status",
+        "syntax": "status [Spieler]",
+        "description": "Die eigene Regelannahme prüfen; fremde Annahmen brauchen ein Recht.",
+        "permissions": [],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "status"
+        ]
+      },
+      {
+        "name": "open",
+        "syntax": "open [Spieler]",
+        "description": "Das Regelbuch für einen Online-Spieler öffnen.",
+        "permissions": [
+          "rulesbook.open"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "open"
+        ]
+      },
+      {
+        "name": "reset",
+        "syntax": "reset <Spieler> confirm",
+        "description": "Eine Regelannahme nach ausdrücklicher Bestätigung zurücksetzen.",
+        "permissions": [
+          "rulesbook.reset"
+        ],
+        "playerOnly": false,
+        "min": 2,
+        "max": 2,
+        "route": [
+          "reset"
+        ]
+      },
+      {
+        "name": "reload",
+        "syntax": "reload",
+        "description": "Konfiguration nach vollständiger Prüfung neu laden.",
+        "permissions": [
+          "rulesbook.reload"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "reload"
+        ]
+      },
+      {
+        "name": "diagnostics",
+        "syntax": "diagnostics",
+        "description": "Betriebszustand und Anbindungen prüfen.",
+        "permissions": [
+          "rulesbook.diagnostics"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "update",
+        "syntax": "update [status|check|apply confirm]",
+        "description": "Updates prüfen und für den nächsten Start vorbereiten.",
+        "permissions": [
+          "rulesbook.update"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 2,
+        "route": [
+          "update"
+        ]
+      }
+    ],
+    "messages": "paper/src/main/resources/messages.yml",
+    "updaterPackage": "de.lightrixx.rulesbook.update"
+  }
 }

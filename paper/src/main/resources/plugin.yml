@@ -13,6 +13,8 @@ commands:
     description: Regelbuch und Regelannahmen verwalten.
     usage: /rulesbook help
 permissions:
+  rulesbook.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
+  rulesbook.version: { description: Installierte Plugin-Version anzeigen., default: true }
   rulesbook.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   rulesbook.status: { description: Regelannahmen anderer Online-Spieler ansehen., default: op }
   rulesbook.open: { description: Das Regelbuch für andere Spieler öffnen., default: op }
@@ -23,6 +25,8 @@ permissions:
     description: Alle Verwaltungsrechte des Regelbuchs.
     default: op
     children:
+      rulesbook.version: true
+      rulesbook.help: true
       rulesbook.update: true
       rulesbook.status: true
       rulesbook.open: true

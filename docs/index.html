@@ -562,7 +562,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#b34b0b"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V6c-4-1-7-1-10 1Zm0 0v15M7 10h4M7 14h4M17 10h4M17 14h4"/></g></svg>RulesBook <small>Handbuch</small></button>
-  <span class="ver">v1.2.1</span>
+  <span class="ver">v1.3.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -642,22 +642,22 @@ details>div{padding:14px 18px 2px}
 <div class="tbl"><table>
   <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
   <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/RulesBook/releases/download/v1.2.1/RulesBook-v1.2.1-paper-1.21.jar"><code>RulesBook-v1.2.1-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/RulesBook/releases/download/v1.2.1/RulesBook-v1.2.1-paper.jar"><code>RulesBook-v1.2.1-paper.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/RulesBook/releases/download/v1.2.1/RulesBook-v1.3.0-paper-1.21.jar"><code>RulesBook-v1.3.0-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/RulesBook/releases/download/v1.2.1/RulesBook-v1.3.0-paper.jar"><code>RulesBook-v1.3.0-paper.jar</code></a></td></tr>
   </tbody>
 </table></div>
 <p>Weitere Plugins sind nicht erforderlich. Installiere je Server genau eine Variante. Folia wird nicht unterstützt.</p>
 <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
 <p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/RulesBook/releases/download/v1.2.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>RulesBook-v1.2.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>RulesBook-v1.3.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\RulesBook-v1.2.1-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\RulesBook-v1.3.0-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum RulesBook-v1.2.1-paper.jar
+<pre data-lang="shell">sha256sum RulesBook-v1.3.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 RulesBook-v1.2.1-paper.jar
+<pre data-lang="shell">shasum -a 256 RulesBook-v1.3.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 <h2 data-anchor="installieren">Installieren</h2>
@@ -689,7 +689,22 @@ cat SHA256SUMS.txt</pre>
 </table></div>
 <p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
 <!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th></tr></thead><tbody><tr><td><code>/accept</code></td><td>Aktuellen Regelstand annehmen; nur im Spiel.</td><td><code>keines</code></td></tr><tr><td><code>/rules</code></td><td>Buch erneut öffnen, auch nach Annahme.</td><td><code>keines</code></td></tr><tr><td><code>/rulesbook status [Spieler]</code></td><td>Eigenen Stand ansehen; andere Ziele müssen online sein.</td><td>eigen: keines; andere: rulesbook.status</td></tr><tr><td><code>/rulesbook open [Spieler]</code></td><td>Buch für dich oder einen Online-Spieler öffnen.</td><td><code>rulesbook.open</code></td></tr><tr><td><code>/rulesbook reset Spieler confirm</code></td><td>Annahme dieses Online-Spielers zurücksetzen.</td><td><code>rulesbook.reset</code></td></tr><tr><td><code>/rulesbook reload</code></td><td>Buch, Regeln und Nachrichten gemeinsam prüfen und übernehmen.</td><td><code>rulesbook.reload</code></td></tr><tr><td><code>/rulesbook diagnostics</code></td><td>Regelversion, Seiten, offene Annahmen und Lesefrist prüfen.</td><td><code>rulesbook.diagnostics</code></td></tr><tr><td><code>/rulesbook version</code></td><td>Plugin-Version, Regelversion und Seitenzahl.</td><td><code>keines</code></td></tr><tr><td><code>/rulesbook update check|status|apply confirm|reload</code></td><td>Updates prüfen, ihren Stand anzeigen, bestätigt für den nächsten Start vorbereiten oder nur die Update-Einstellungen laden.</td><td><code>rulesbook.update</code></td></tr></tbody></table></div>
+<!-- COMMAND-STANDARD -->
+<p><code>/rulesbook</code> und <code>/rulesbook help [Seite]</code> zeigen die für deine Rechte verfügbaren Befehle, zehn pro Seite. TAB bietet nur erlaubte Befehle und passende Argumente an. Ein Aufruf ohne Unterbefehl führt keine Spielaktion aus.</p>
+<p>Verwaltung: <code>/rulesbook version</code>, <code>/rulesbook reload</code>, <code>/rulesbook diagnostics</code> und <code>/rulesbook update</code>. Der Reload prüft auch die Update-Einstellungen. Ein Download braucht <code>update apply confirm</code>; übernommen wird die JAR beim nächsten normalen Serverstart.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th><th scope="col">Ausführung</th></tr></thead><tbody>
+<tr><td><code>/rulesbook help [Seite]</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>rulesbook.help</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook version</code></td><td>Installierte Plugin-Version anzeigen.</td><td><code>rulesbook.version</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook rules</code></td><td>Das Regelbuch öffnen.</td><td>öffentlich</td><td>Nur im Spiel</td></tr>
+<tr><td><code>/rulesbook accept</code></td><td>Die gelesenen Regeln annehmen.</td><td>öffentlich</td><td>Nur im Spiel</td></tr>
+<tr><td><code>/rulesbook status [Spieler]</code></td><td>Die eigene Regelannahme prüfen; fremde Annahmen brauchen ein Recht.</td><td>öffentlich</td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook open [Spieler]</code></td><td>Das Regelbuch für einen Online-Spieler öffnen.</td><td><code>rulesbook.open</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook reset &lt;Spieler&gt; confirm</code></td><td>Eine Regelannahme nach ausdrücklicher Bestätigung zurücksetzen.</td><td><code>rulesbook.reset</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook reload</code></td><td>Konfiguration nach vollständiger Prüfung neu laden.</td><td><code>rulesbook.reload</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook diagnostics</code></td><td>Betriebszustand und Anbindungen prüfen.</td><td><code>rulesbook.diagnostics</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/rulesbook update [status|check|apply confirm]</code></td><td>Updates prüfen und für den nächsten Start vorbereiten.</td><td><code>rulesbook.update</code></td><td>Spiel und Konsole</td></tr>
+</tbody></table></div>
+<!-- /COMMAND-STANDARD -->
 </section>
 
 <section class="page" data-id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration und Rechte">
@@ -740,7 +755,7 @@ annahme:
   inventar-sperren: true
   wegwerfen-sperren: true
   # /accept, /rules und ihre RulesBook-Namensraumvarianten sind immer erlaubt.
-  erlaubte-befehle: []</pre><h2 data-anchor="nachrichten">messages.yml</h2><pre data-lang="yaml" data-source="paper/src/main/resources/messages.yml">prefix: &#x27;&lt;dark_gray&gt;[&lt;gold&gt;Regeln&lt;/gold&gt;]&lt;/dark_gray&gt; &#x27;
+  erlaubte-befehle: []</pre><h2 data-anchor="nachrichten">messages.yml</h2><pre data-lang="yaml" data-source="paper/src/main/resources/messages.yml">prefix: &#x27;&lt;dark_gray&gt;[&lt;gold&gt;RulesBook&lt;/gold&gt;]&lt;/dark_gray&gt; &#x27;
 angenommen: &#x27;&lt;green&gt;Danke! Du hast die Regeln angenommen. Viel Spaß auf dem Server.&lt;/green&gt;&#x27;
 bereits-angenommen: &#x27;&lt;yellow&gt;Du hast diese Regelversion bereits angenommen. Mit /rules kannst du sie erneut lesen.&lt;/yellow&gt;&#x27;
 erst-lesen: &#x27;&lt;yellow&gt;Öffne zuerst das Regelbuch mit /rules.&lt;/yellow&gt;&#x27;
@@ -761,20 +776,40 @@ reset-hinweis: &#x27;&lt;yellow&gt;Mit /rulesbook reset &lt;spieler&gt; confirm 
 zurueckgesetzt: &#x27;&lt;green&gt;Die Regelannahme von &lt;spieler&gt; wurde zurückgesetzt.&lt;/green&gt;&#x27;
 version: &#x27;&lt;gray&gt;RulesBook &lt;plugin-version&gt; · Regelversion &lt;version&gt; · &lt;seiten&gt; Buchseiten.&lt;/gray&gt;&#x27;
 diagnose: &#x27;&lt;gray&gt;Regelversion &lt;version&gt; · &lt;seiten&gt; Seiten · &lt;offen&gt; offene Annahmen online · Lesefrist &lt;sekunden&gt; s.&lt;/gray&gt;&#x27;
-hilfe: &#x27;&lt;gray&gt;/rules · /accept · /rulesbook status [Spieler] · open [Spieler] · reload · version · diagnostics · reset &lt;Spieler&gt; confirm&lt;/gray&gt;&#x27;</pre>
+hilfe: &#x27;&lt;gray&gt;/rules · /accept · /rulesbook status [Spieler] · open [Spieler] · reload · version · diagnostics · reset &lt;Spieler&gt; confirm&lt;/gray&gt;&#x27;
+
+# Gemeinsame Befehlsoberfläche
+standard-kopf: &#x27;&lt;white&gt;&lt;befehl&gt;&lt;/white&gt; &lt;gray&gt;· Befehle · Seite &lt;seite&gt;/&lt;seiten&gt;&lt;/gray&gt;&#x27;
+standard-fuss: &#x27;&lt;gray&gt;Weitere Seiten: &lt;white&gt;&lt;befehl&gt; [Seite]&lt;/white&gt; · &lt;seiten&gt; Seite(n). Details und Argumente per TAB.&lt;/gray&gt;&#x27;
+standard-leer: &#x27;&lt;gray&gt;Für deine Rechte sind keine Befehle verfügbar.&lt;/gray&gt;&#x27;
+standard-syntax: &#x27;&lt;yellow&gt;Verwendung: &lt;befehl&gt;&lt;/yellow&gt;&#x27;
+standard-seite: &#x27;&lt;yellow&gt;Gültige Seiten: 1–&lt;seiten&gt;. Verwendung: &lt;befehl&gt;&lt;/yellow&gt;&#x27;
+standard-unbekannt: &#x27;&lt;red&gt;Unbekannter Unterbefehl: &lt;eingabe&gt;.&lt;/red&gt; &lt;gray&gt;Hilfe: &lt;befehl&gt;&lt;/gray&gt;&#x27;
+standard-kein-recht: &#x27;&lt;red&gt;Dafür fehlt dir die Berechtigung.&lt;/red&gt;&#x27;
+standard-nur-spieler: &#x27;&lt;red&gt;Diesen Befehl kannst du nur im Spiel ausführen.&lt;/red&gt;&#x27;
+standard-help: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Erlaubte Befehle und ihre Verwendung anzeigen.&lt;/gray&gt;&#x27;
+standard-version: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Installierte Plugin-Version anzeigen.&lt;/gray&gt;&#x27;
+standard-rules: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Das Regelbuch öffnen.&lt;/gray&gt;&#x27;
+standard-accept: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Die gelesenen Regeln annehmen.&lt;/gray&gt;&#x27;
+standard-status: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Die eigene Regelannahme prüfen; fremde Annahmen brauchen ein Recht.&lt;/gray&gt;&#x27;
+standard-open: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Das Regelbuch für einen Online-Spieler öffnen.&lt;/gray&gt;&#x27;
+standard-reset: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eine Regelannahme nach ausdrücklicher Bestätigung zurücksetzen.&lt;/gray&gt;&#x27;
+standard-reload: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Konfiguration nach vollständiger Prüfung neu laden.&lt;/gray&gt;&#x27;
+standard-diagnostics: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Betriebszustand und Anbindungen prüfen.&lt;/gray&gt;&#x27;
+standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Updates prüfen und für den nächsten Start vorbereiten.&lt;/gray&gt;&#x27;</pre>
 <h2 data-anchor="update-einstellungen">Update-Einstellungen</h2>
-<p><code>config/updates.yml</code> steuert automatische Prüfungen und die zugehörigen Nachrichten. Änderungen mit <code>/rulesbook update reload</code> übernehmen.</p>
+<p><code>config/updates.yml</code> steuert automatische Prüfungen und die zugehörigen Nachrichten. Änderungen mit <code>/rulesbook reload</code> übernehmen.</p>
 <pre data-lang="yaml" data-source="paper/src/main/resources/config/updates.yml"># Prüfen ist automatisch möglich. Heruntergeladen wird nur mit update apply confirm.
 aktiviert: true
 beim-start-pruefen: true
 intervall-minuten: 60
 # Es werden ausschließlich stabile Releases des eigenen GitHub-Repositories verwendet.
-# Diese Datei separat mit /rulesbook update reload neu laden.
+# /rulesbook reload prüft auch diese Datei vor der gemeinsamen Übernahme.
 nachrichten:
   prefix: &#x27;&lt;dark_gray&gt;[&lt;/dark_gray&gt;&lt;#ffab72&gt;RulesBook&lt;/#ffab72&gt;&lt;dark_gray&gt;]&lt;/dark_gray&gt; &#x27;
   kein-recht: &#x27;&lt;red&gt;Dazu fehlt dir das Update-Recht.&lt;/red&gt;&#x27;
   status: &#x27;&lt;gray&gt;Stand: &lt;state&gt; · Installiert: &lt;current&gt; · Verfügbar: &lt;available&gt; · Vorbereitet: &lt;staged&gt;&lt;/gray&gt;&#x27;
-  hilfe: &#x27;&lt;gray&gt;&lt;command&gt; update check|status|apply confirm|reload&lt;/gray&gt;&#x27;
+  hilfe: &#x27;&lt;gray&gt;&lt;command&gt; update check|status|apply confirm&lt;/gray&gt;&#x27;
   deaktiviert: &#x27;&lt;yellow&gt;Die Updatefunktion ist in config/updates.yml ausgeschaltet.&lt;/yellow&gt;&#x27;
   neu-geladen: &#x27;&lt;green&gt;Update-Einstellungen und Texte neu geladen.&lt;/green&gt;&#x27;
   reload-fehler: &#x27;&lt;red&gt;Die Update-Datei ist ungültig. Bisherige Werte gelten weiter; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;
@@ -789,8 +824,21 @@ nachrichten:
 </section>
 
 <section class="page" data-id="rechte" data-title="Berechtigungen" data-group="Konfiguration und Rechte">
-<h1>Berechtigungen</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>rulesbook.status</code></td><td>op</td><td>Status anderer Online-Spieler.</td></tr><tr><td><code>rulesbook.open</code></td><td>op</td><td>Buch für Spieler öffnen.</td></tr><tr><td><code>rulesbook.reset</code></td><td>op</td><td>Annahmen bestätigt zurücksetzen.</td></tr><tr><td><code>rulesbook.reload</code></td><td>op</td><td>Beide Konfigurationsdateien neu laden.</td></tr><tr><td><code>rulesbook.diagnostics</code></td><td>op</td><td>Betriebszustand prüfen.</td></tr><tr><td><code>rulesbook.admin</code></td><td>op</td><td>Bündelt alle Verwaltungsrechte.</td></tr></tbody></table></div>
-<p><code>rulesbook.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
+<h1>Berechtigungen</h1><p>Die Verwaltungsrechte gelten auf dem Paper-Server. <code>op</code> bedeutet Operatoren; der Befehl prüft zusätzlich seine Argumente und den jeweiligen Zielspieler.</p><!-- PERMISSION-STANDARD -->
+<p><code>true</code> ist standardmäßig erlaubt, <code>op</code> gilt für Operatoren. Rechte mit <code>false</code> müssen ausdrücklich vergeben werden. Administrative Bündel enthalten keine Schutzumgehung.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th><th scope="col">Enthaltene Rechte</th></tr></thead><tbody>
+<tr><td><code>rulesbook.help</code></td><td><code>true</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.version</code></td><td><code>true</code></td><td>Installierte Plugin-Version anzeigen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.update</code></td><td><code>op</code></td><td>Updates prüfen und bestätigt für den nächsten Start vorbereiten.</td><td>–</td></tr>
+<tr><td><code>rulesbook.status</code></td><td><code>op</code></td><td>Regelannahmen anderer Online-Spieler ansehen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.open</code></td><td><code>op</code></td><td>Das Regelbuch für andere Spieler öffnen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.reload</code></td><td><code>op</code></td><td>Regelbuch und Einstellungen neu laden.</td><td>–</td></tr>
+<tr><td><code>rulesbook.diagnostics</code></td><td><code>op</code></td><td>Den Betriebszustand prüfen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.reset</code></td><td><code>op</code></td><td>Eine Regelannahme nach Bestätigung zurücksetzen.</td><td>–</td></tr>
+<tr><td><code>rulesbook.admin</code></td><td><code>op</code></td><td>Alle Verwaltungsrechte des Regelbuchs.</td><td><details><summary>8 Rechte</summary><p><code>rulesbook.version</code>, <code>rulesbook.help</code>, <code>rulesbook.update</code>, <code>rulesbook.status</code>, <code>rulesbook.open</code>, <code>rulesbook.reload</code>, <code>rulesbook.diagnostics</code>, <code>rulesbook.reset</code></p></details></td></tr>
+</tbody></table></div>
+<!-- /PERMISSION-STANDARD -->
+<p><code>rulesbook.update</code> erlaubt die Updateprüfung, den Status, und den bestätigten Download. Der normale Reload liest auch die Update-Einstellungen. Standard: OP.</p>
 </section>
 
 <section class="page" data-id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb">
@@ -805,12 +853,24 @@ nachrichten:
 /rulesbook update status
 /rulesbook update apply confirm</pre>
 <p>Der Download läuft im Hintergrund. Dateigröße, SHA-256 aus <code>SHA256SUMS.txt</code>, GitHubs Prüfsumme, Pluginname, Hauptklasse, Java-Bytecode und Paper-API werden geprüft. Die installierte Paper-Variante und der Dateiname bleiben erhalten. Die JAR kommt in Papers Update-Ordner; die laufende Datei bleibt unangetastet. Paper übernimmt sie beim nächsten normalen Serverstart. Der Befehl startet den Server nicht neu.</p>
-<p>Die Berechtigung dafür heißt <code>rulesbook.update</code> und gilt für die Konsole sowie im Spiel. OPs haben sie standardmäßig. Automatische Prüfungen lassen sich in <code>config/updates.yml</code> abschalten oder zeitlich ändern; automatische Downloads gibt es nicht. Diese Datei enthält auch die Update-Nachrichten und wird separat mit <code>/rulesbook update reload</code> geladen. Ein ungültiger Reload lässt die bisherigen Update-Einstellungen aktiv. Eigene Werte bleiben erhalten, fehlende Vorgaben werden beim Lesen ergänzt.</p>
+<p>Die Berechtigung dafür heißt <code>rulesbook.update</code> und gilt für die Konsole sowie im Spiel. OPs haben sie standardmäßig. Automatische Prüfungen lassen sich in <code>config/updates.yml</code> abschalten oder zeitlich ändern; automatische Downloads gibt es nicht. Diese Datei enthält auch die Update-Nachrichten und wird gemeinsam mit der übrigen Konfiguration über <code>/rulesbook reload</code> geladen. Ein ungültiger Reload lässt die bisherigen Update-Einstellungen aktiv. Eigene Werte bleiben erhalten, fehlende Vorgaben werden beim Lesen ergänzt.</p>
 <p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-title="Changelog" data-group="Betrieb">
-<h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h1>Changelog</h1>
+<h2>v1.3.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time></p>
+<ul>
+<li>Gemeinsame Befehlsbedienung mit help [Seite], version, reload, diagnostics und update. Ein leerer Aufruf zeigt die Hilfe.</li>
+<li>Hilfe und TAB berücksichtigen Rechte und Spielerpflicht. Syntax und Argumentzahl werden vor der Ausführung geprüft; Update-Downloads brauchen apply confirm.</li>
+<li>Der normale Reload prüft auch die Update-Konfiguration. Ungültige Dateien werden nicht teilweise aktiviert; veraltete Update-Antworten nach einem Reload werden verworfen.</li>
+<li>Befehlsübersicht und README-Einstieg werden aus dem geprüften Katalog gepflegt. Gemeinsame Quellen und Regressionstests verhindern Abweichungen zwischen Plugins und Plattformvarianten.</li>
+</ul>
+<h3>Update-Hinweise</h3>
+<p>Regelbuch und Annahme sind auch mit /rulesbook rules und /rulesbook accept erreichbar. /rules, /accept und /rulesbook:accept bleiben gültig. Bestehende Annahmen und die gespeicherte Regelversion bleiben erhalten.</p>
+<p>Vor dem Update Datenordner sichern und genau die bisher verwendete Plattformvariante ersetzen. Neue Rechte: <code>rulesbook.help</code>, <code>rulesbook.version</code>, <code>rulesbook.reload</code>, <code>rulesbook.diagnostics</code>, <code>rulesbook.update</code>. Hilfe und Version sind standardmäßig erlaubt, die drei Verwaltungsrechte standardmäßig OP. Das Bündel <code>rulesbook.admin</code> enthält die Verwaltungsrechte und keine Schutzumgehung.</p>
+<div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v1-2-1">v1.2.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Updates lassen sich prüfen und nach Bestätigung für den nächsten normalen Serverstart vorbereiten. SHA-256, Plugin-Metadaten, Java-Version und Paper-Variante werden kontrolliert.</li><li>Eigenes Startbanner in der Akzentfarbe des Handbuchs.</li></ul>
@@ -860,6 +920,8 @@ python scripts/prepare-release.py</pre>
 <p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
 <h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
 <p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
+<p>Die sieben eigenständigen Paper-Plugins verwenden <code>/plugin unterbefehl</code> mit <code>help [Seite]</code>, <code>version</code>, <code>reload</code>, <code>diagnostics</code> und <code>update</code>. PunishSystem behält seine eigenständigen Verwaltungsbefehle, weil <code>/punish</code> Strafvorlagen vorschlägt. Bypässe und Schutzumgehungen gehören nicht in die Verwaltungsbündel.</p>
+<p>Der Abschnitt <code>commands</code> in <code>scripts/project.json</code> beschreibt Namen, Syntax, Rechte, Spielerpflicht und Weiterleitungen der Paper-Plugins. Gemeinsame Java-Vorlagen liegen unter <code>scripts/templates/</code>. <code>sync-standard.py --write</code> überträgt sie und erzeugt den Befehlsindex sowie die README-Einstiege. <code>check-standard.py</code> prüft auch diese Quellen, Rechte, Hilfetexte und Übersichten. Fachlogik und Plattformanbindungen bleiben in den eigenen Modulen.</p>
 <h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
 <p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
@@ -875,7 +937,7 @@ python scripts/prepare-release.py</pre>
 Copyright (c) 2026 lightrixx (de.lightrixx)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
+of this software and associated documentation files (the &quot;Software&quot;), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -884,14 +946,13 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-</pre></div></details>
+SOFTWARE.</pre></div></details>
 <!-- SHARED:interface-license -->
 <h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
 <p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>

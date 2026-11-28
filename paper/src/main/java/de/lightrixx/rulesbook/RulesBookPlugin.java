@@ -60,6 +60,7 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
             command.setTabCompleter((sender, cmd, alias, args) -> vervollstaendigen(sender, cmd, args));
         }
         updater = de.lightrixx.rulesbook.update.PluginUpdater.starten(this, getFile().toPath(), "rulesbook", "rulesbook.update");
+        de.lightrixx.rulesbook.command.FamilienBefehle.registrieren(this, this::senden);
         getServer().getPluginManager().registerEvents(this, this);
         for (Player player : getServer().getOnlinePlayers()) if (!hatAngenommen(player) && settings.beimBeitritt()) buchAnzeigen(player, false);
         getSLF4JLogger().info("RulesBook {} aktiviert. Regelversion {}, {} Seiten.", getPluginMeta().getVersion(), settings.stand().version(), settings.seiten().size());
@@ -96,6 +97,13 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
             return true;
         }
         String action = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
+        if (action.equals("rules") || action.equals("accept")) {
+            if (args.length != 1) syntax(sender, "/rulesbook " + action);
+            else if (!(sender instanceof Player player)) senden(sender, "nur-spieler");
+            else if (action.equals("rules")) buchAnzeigen(player, true);
+            else annehmen(player);
+            return true;
+        }
         if (action.equals("help")) { senden(sender, "hilfe"); return true; }
         if (action.equals("version") && args.length == 1) { senden(sender, "version", versionWerte()); return true; }
         boolean selfStatus = action.equals("status") && args.length == 1 && sender instanceof Player;
@@ -104,13 +112,15 @@ public final class RulesBookPlugin extends JavaPlugin implements Listener {
             case "reload" -> {
                 if (args.length != 1) { syntax(sender, "/rulesbook reload"); break; }
                 try {
+                    var nextUpdates = updater == null ? null : updater.vorbereiten();
                     var neu = RegelKonfiguration.laden(this);
                     boolean neueVersion = !neu.stand().version().equals(settings.stand().version());
                     settings = neu;
+                    if (nextUpdates != null) updater.uebernehmen(nextUpdates);
                     if (neueVersion) gelesen.clear();
                     for (Player player : getServer().getOnlinePlayers()) if (!hatAngenommen(player) && settings.beimBeitritt()) buchAnzeigen(player, false);
                     senden(sender, "neu-geladen", versionWerte());
-                } catch (IOException failure) {
+                } catch (IOException | IllegalArgumentException failure) {
                     getSLF4JLogger().warn("RulesBook-Reload abgebrochen. Die bisherigen Einstellungen bleiben aktiv.", failure);
                     senden(sender, "reload-fehler");
                 }

@@ -81,6 +81,17 @@ class RegelAblaufTest {
         assertTrue(plugin.hatAngenommen(player));
     }
 
+    @Test void gemeinsamerHauptbefehlNutztDieselbeRegelannahmeUndLehntZusaetzeAb() {
+        var familie = de.lightrixx.rulesbook.command.FamilienBefehle.verbinden(plugin, plugin,
+                (ziel, key, werte) -> { });
+        var root = mock(Command.class); when(root.getName()).thenReturn("rulesbook");
+        familie.onCommand(player, root, "rulesbook", new String[]{"accept", "zu-viel"});
+        assertFalse(values.containsKey(accepted));
+        familie.onCommand(player, root, "rulesbook", new String[]{"ACCEPT"});
+        assertEquals((byte) 1, values.get(accepted));
+        assertTrue(plugin.hatAngenommen(player));
+    }
+
     @Test void schonAngenommeneRegelnWerdenNichtErneutGeschrieben() {
         values.put(accepted, (byte) 1);
         command("accept");
