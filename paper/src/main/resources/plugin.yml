@@ -1,0 +1,12 @@
+name: RulesBook
+main: de.lightrixx.rulesbook.RulesBookPlugin
+version: '${project.version}'
+api-version: '${api.version}'
+commands:
+  accept:
+    description: Akzeptiere die Regeln
+    usage: /accept
+
+authors: [lightrixx]
+folia-supported: false
+website: https://thelightrixx.github.io/RulesBook/
